@@ -48,10 +48,26 @@
         "data": {
           "link": "Połączenie"
         }
+      },
+      "open_port": {
+        "title": "Moduł na {device}",
+        "description": "Moduł współdzieli połączenie tego portu z integracjami, które już go używają. Prędkość transmisji, parzystość i bity stopu muszą być takie same jak u nich.",
+        "data": {
+          "baudrate": "Prędkość transmisji",
+          "parity": "Parzystość",
+          "stopbits": "Bity stopu",
+          "model": "Model",
+          "unit_id": "Unit ID"
+        },
+        "data_description": {
+          "baudrate": "Taka sama jak u pozostałych urządzeń na tym porcie; fabrycznie moduł ma 9600.",
+          "model": "Moduł nie podaje swojego modelu, więc wybierz go z naklejki.",
+          "unit_id": "Adres Modbus modułu. Fabrycznie 1."
+        }
       }
     },
     "error": {
-      "cannot_connect": "Moduł nie odpowiedział. Sprawdź adres bramki, Unit ID i okablowanie.",
+      "cannot_connect": "Moduł nie odpowiedział. Sprawdź Unit ID, ustawienia połączenia i okablowanie.",
       "link_conflict": "Ta bramka lub port jest już używany przez inną integrację z innymi ustawieniami połączenia."
     },
     "abort": {
