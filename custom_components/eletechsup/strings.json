@@ -1,0 +1,142 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Eletechsup acquisition module",
+        "description": "Choose how the module's RS-485 line is reached.",
+        "menu_options": {
+          "existing": "Connection already in use",
+          "tcp": "Network (Modbus TCP gateway)",
+          "serial": "Serial port (Modbus RTU)"
+        }
+      },
+      "tcp": {
+        "title": "Module behind a Modbus TCP gateway",
+        "data": {
+          "host": "Gateway host",
+          "port": "Gateway port",
+          "model": "Model",
+          "unit_id": "Unit ID"
+        },
+        "data_description": {
+          "host": "Address of the Modbus TCP gateway the module's RS-485 line is wired to.",
+          "model": "The module does not report its model, so pick it from the label.",
+          "unit_id": "Modbus address of the module. Factory default is 1."
+        }
+      },
+      "serial": {
+        "title": "Module on a serial port",
+        "description": "Integrations sharing one serial port share one connection, so every one of them must use the same port path, baud rate, parity and stop bits.",
+        "data": {
+          "device": "Serial port",
+          "baudrate": "Baud rate",
+          "parity": "Parity",
+          "stopbits": "Stop bits",
+          "model": "Model",
+          "unit_id": "Unit ID"
+        },
+        "data_description": {
+          "device": "The USB RS-485 adapter the module is wired to.",
+          "baudrate": "As set on the module; the factory default is 9600.",
+          "model": "The module does not report its model, so pick it from the label.",
+          "unit_id": "Modbus address of the module. Factory default is 1."
+        }
+      },
+      "existing": {
+        "title": "Connection already in use",
+        "description": "Gateways and serial ports Home Assistant already talks to, with the integrations using them. The module shares that connection.",
+        "data": {
+          "link": "Connection"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The module did not answer. Check the gateway address, the unit ID and the wiring.",
+      "link_conflict": "This gateway or port is already in use by another integration with different link settings."
+    },
+    "abort": {
+      "already_configured": "This module is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "unit_id": "Unit ID",
+          "scan_interval": "Poll interval"
+        },
+        "data_description": {
+          "unit_id": "Change it after readdressing the module. The new address is probed first; the device, its entities and their names stay. Nothing is written to the module.",
+          "scan_interval": "Seconds between reads of the inputs."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nothing answered at the new unit ID. Check that the module was readdressed.",
+      "link_conflict": "The gateway or port is in use with different link settings.",
+      "already_configured": "Another entry already uses this unit ID on this connection."
+    }
+  },
+  "entity": {
+    "number": {
+      "correction": {
+        "name": "Channel {channel} correction"
+      }
+    },
+    "sensor": {
+      "current": {
+        "name": "Channel {channel} current"
+      },
+      "voltage": {
+        "name": "Channel {channel} voltage"
+      },
+      "baud_rate": {
+        "name": "Baud rate",
+        "state": {
+          "1200": "1200 bps",
+          "2400": "2400 bps",
+          "4800": "4800 bps",
+          "9600": "9600 bps",
+          "19200": "19200 bps",
+          "38400": "38400 bps",
+          "57600": "57600 bps",
+          "115200": "115200 bps"
+        }
+      },
+      "parity": {
+        "name": "Parity",
+        "state": {
+          "none": "None",
+          "even": "Even",
+          "odd": "Odd"
+        }
+      },
+      "unit_id": {
+        "name": "Modbus address"
+      }
+    }
+  },
+  "exceptions": {
+    "update_failed": {
+      "message": "Could not read the module: {error}"
+    },
+    "write_failed": {
+      "message": "Could not write to the module: {error}"
+    }
+  },
+  "selector": {
+    "parity": {
+      "options": {
+        "none": "None",
+        "even": "Even",
+        "odd": "Odd"
+      }
+    },
+    "model": {
+      "options": {
+        "r4ivb02": "R4IVB02 (2 × 0-20 mA)",
+        "r4cva02": "R4CVA02 (2 × 0-10 V)"
+      }
+    }
+  }
+}

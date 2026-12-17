@@ -1,0 +1,142 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Moduł pomiarowy Eletechsup",
+        "description": "Wybierz, jak osiągalna jest linia RS-485 modułu.",
+        "menu_options": {
+          "existing": "Połączenie już w użyciu",
+          "tcp": "Sieć (bramka Modbus TCP)",
+          "serial": "Port szeregowy (Modbus RTU)"
+        }
+      },
+      "tcp": {
+        "title": "Moduł za bramką Modbus TCP",
+        "data": {
+          "host": "Host bramki",
+          "port": "Port bramki",
+          "model": "Model",
+          "unit_id": "Unit ID"
+        },
+        "data_description": {
+          "host": "Adres bramki Modbus TCP, do której podłączona jest linia RS-485 modułu.",
+          "model": "Moduł nie podaje swojego modelu, więc wybierz go z naklejki.",
+          "unit_id": "Adres Modbus modułu. Fabrycznie 1."
+        }
+      },
+      "serial": {
+        "title": "Moduł na porcie szeregowym",
+        "description": "Integracje na jednym porcie szeregowym dzielą jedno połączenie, więc każda musi używać tej samej ścieżki portu, prędkości, parzystości i bitów stopu.",
+        "data": {
+          "device": "Port szeregowy",
+          "baudrate": "Prędkość transmisji",
+          "parity": "Parzystość",
+          "stopbits": "Bity stopu",
+          "model": "Model",
+          "unit_id": "Unit ID"
+        },
+        "data_description": {
+          "device": "Adapter USB RS-485, do którego podłączony jest moduł.",
+          "baudrate": "Zgodnie z ustawieniem modułu; fabrycznie 9600.",
+          "model": "Moduł nie podaje swojego modelu, więc wybierz go z naklejki.",
+          "unit_id": "Adres Modbus modułu. Fabrycznie 1."
+        }
+      },
+      "existing": {
+        "title": "Połączenie już w użyciu",
+        "description": "Bramki i porty szeregowe, z którymi Home Assistant już się komunikuje, wraz z integracjami, które ich używają. Moduł współdzieli to połączenie.",
+        "data": {
+          "link": "Połączenie"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Moduł nie odpowiedział. Sprawdź adres bramki, Unit ID i okablowanie.",
+      "link_conflict": "Ta bramka lub port jest już używany przez inną integrację z innymi ustawieniami połączenia."
+    },
+    "abort": {
+      "already_configured": "Ten moduł jest już skonfigurowany."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "unit_id": "Unit ID",
+          "scan_interval": "Interwał odpytywania"
+        },
+        "data_description": {
+          "unit_id": "Zmień po przeadresowaniu modułu. Nowy adres jest najpierw sprawdzany; urządzenie, jego encje i ich nazwy pozostają. Integracja nic nie zapisuje do modułu.",
+          "scan_interval": "Sekundy między odczytami wejść."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Pod nowym Unit ID nic nie odpowiedziało. Sprawdź, czy moduł został przeadresowany.",
+      "link_conflict": "Bramka lub port jest używany z innymi ustawieniami połączenia.",
+      "already_configured": "Inny wpis używa już tego Unit ID na tym połączeniu."
+    }
+  },
+  "entity": {
+    "number": {
+      "correction": {
+        "name": "Korekcja kanału {channel}"
+      }
+    },
+    "sensor": {
+      "current": {
+        "name": "Prąd kanału {channel}"
+      },
+      "voltage": {
+        "name": "Napięcie kanału {channel}"
+      },
+      "baud_rate": {
+        "name": "Prędkość transmisji",
+        "state": {
+          "1200": "1200 bps",
+          "2400": "2400 bps",
+          "4800": "4800 bps",
+          "9600": "9600 bps",
+          "19200": "19200 bps",
+          "38400": "38400 bps",
+          "57600": "57600 bps",
+          "115200": "115200 bps"
+        }
+      },
+      "parity": {
+        "name": "Parzystość",
+        "state": {
+          "none": "Brak",
+          "even": "Parzysta",
+          "odd": "Nieparzysta"
+        }
+      },
+      "unit_id": {
+        "name": "Adres Modbus"
+      }
+    }
+  },
+  "exceptions": {
+    "update_failed": {
+      "message": "Nie udało się odczytać modułu: {error}"
+    },
+    "write_failed": {
+      "message": "Nie udało się zapisać do modułu: {error}"
+    }
+  },
+  "selector": {
+    "parity": {
+      "options": {
+        "none": "Brak",
+        "even": "Parzysta",
+        "odd": "Nieparzysta"
+      }
+    },
+    "model": {
+      "options": {
+        "r4ivb02": "R4IVB02 (2 × 0-20 mA)",
+        "r4cva02": "R4CVA02 (2 × 0-10 V)"
+      }
+    }
+  }
+}

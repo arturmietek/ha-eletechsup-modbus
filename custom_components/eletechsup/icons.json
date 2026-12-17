@@ -1,0 +1,20 @@
+{
+  "entity": {
+    "number": {
+      "correction": {
+        "default": "mdi:tune-variant"
+      }
+    },
+    "sensor": {
+      "baud_rate": {
+        "default": "mdi:speedometer"
+      },
+      "parity": {
+        "default": "mdi:check-decagram-outline"
+      },
+      "unit_id": {
+        "default": "mdi:identifier"
+      }
+    }
+  }
+}
