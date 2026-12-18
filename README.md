@@ -29,8 +29,14 @@ setup menu lists the ports and gateways already open, to pick one exactly.
 
 Requires Home Assistant 2026.10 or newer.
 
-**Marketplace:** *Settings → Marketplace → Add from link*, enter
-`arturmietek/ha-eletechsup-modbus`, install it and restart Home Assistant.
+**Marketplace** (Home Assistant 2026.11 and newer): *Settings → Marketplace →
+Add from link*, enter `arturmietek/ha-eletechsup-modbus`, install it and restart Home
+Assistant. Adding from a link needs a GitHub account connected to the
+Marketplace.
+
+**HACS** (Home Assistant 2026.10): *HACS → ⋮ → Custom repositories*, add
+`https://github.com/arturmietek/ha-eletechsup-modbus` as an *Integration*, install it and
+restart Home Assistant.
 
 **Manual:** copy `custom_components/eletechsup` into your Home Assistant
 `config/custom_components/` directory and restart.
